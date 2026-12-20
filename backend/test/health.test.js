@@ -10,3 +10,11 @@ describe("GET /api/health", () => {
     expect(res.body).to.deep.equal({ status: "ok" });
   });
 });
+
+describe("security headers", () => {
+  it("should not send the x-powered-by header", async () => {
+    const res = await request(app).get("/api/health");
+
+    expect(res.headers).to.not.have.property("x-powered-by");
+  });
+});

@@ -6,6 +6,9 @@ const healthRoutes = require("./routes/healthRoutes");
 
 const app = express();
 
+// Do not tell clients we use Express
+app.disable("x-powered-by");
+
 app.use(requestLogger);
 app.use(express.json());
 
