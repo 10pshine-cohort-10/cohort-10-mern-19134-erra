@@ -3,6 +3,7 @@ const app = require("../src/app");
 const db = require("../src/utils/db");
 
 async function clearDatabase() {
+  await db.query("DELETE FROM notes");
   await db.query("DELETE FROM users");
 }
 

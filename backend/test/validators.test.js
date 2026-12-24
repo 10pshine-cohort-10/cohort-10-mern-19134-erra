@@ -1,5 +1,12 @@
 const { expect } = require("chai");
-const { getText, isValidEmail, validateSignup, validateLogin } = require("../src/utils/validators");
+const {
+  getText,
+  isValidEmail,
+  validateSignup,
+  validateLogin,
+  validateNote,
+  getNoteId
+} = require("../src/utils/validators");
 
 describe("validators", () => {
   describe("getText", () => {
@@ -67,6 +74,41 @@ describe("validators", () => {
       expect(validateLogin("", "password123")).to.equal("Email is required");
       expect(validateLogin("ali@test.com", "")).to.equal("Password is required");
       expect(validateLogin("ali@test.com", undefined)).to.equal("Password is required");
+    });
+  });
+
+  describe("validateNote", () => {
+    it("should pass good data", () => {
+      expect(validateNote("Shopping", "<p>Milk</p>")).to.equal(null);
+      expect(validateNote("Shopping", "")).to.equal(null);
+    });
+
+    it("should need a title", () => {
+      expect(validateNote("", "<p>Milk</p>")).to.equal("Title is required");
+    });
+
+    it("should check title and content length", () => {
+      expect(validateNote("a".repeat(201), "")).to.include("200");
+      expect(validateNote("Test", "a".repeat(100001))).to.equal("Content is too long");
+    });
+
+    it("should need content to be text", () => {
+      expect(validateNote("Test", 123)).to.equal("Content must be text");
+    });
+  });
+
+  describe("getNoteId", () => {
+    it("should return a number for a good id", () => {
+      expect(getNoteId("5")).to.equal(5);
+      expect(getNoteId("123")).to.equal(123);
+    });
+
+    it("should return null for a bad id", () => {
+      expect(getNoteId("abc")).to.equal(null);
+      expect(getNoteId("0")).to.equal(null);
+      expect(getNoteId("-3")).to.equal(null);
+      expect(getNoteId("2.5")).to.equal(null);
+      expect(getNoteId("99999999999")).to.equal(null);
     });
   });
 });

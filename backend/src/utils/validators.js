@@ -57,4 +57,38 @@ function validateLogin(email, password) {
   return null;
 }
 
-module.exports = { getText, isValidEmail, validateSignup, validateLogin };
+function validateNote(title, content) {
+  if (!title) {
+    return "Title is required";
+  }
+  if (title.length > 200) {
+    return "Title must be 200 characters or less";
+  }
+  if (typeof content !== "string") {
+    return "Content must be text";
+  }
+  if (content.length > 100000) {
+    return "Content is too long";
+  }
+  return null;
+}
+
+function getNoteId(value) {
+  if (!/^[0-9]+$/.test(value)) {
+    return null;
+  }
+  const id = Number(value);
+  if (id < 1 || id > 2147483647) {
+    return null;
+  }
+  return id;
+}
+
+module.exports = {
+  getText,
+  isValidEmail,
+  validateSignup,
+  validateLogin,
+  validateNote,
+  getNoteId
+};
