@@ -46,4 +46,21 @@ async function getNote(req, res) {
   res.status(200).json({ note: note });
 }
 
-module.exports = { createNote, getNotes, getNote };
+async function updateNote(req, res) {
+  const noteId = readNoteId(req);
+  const data = readNoteBody(req);
+  const note = await noteService.updateNote(noteId, req.user.id, data.title, data.content);
+  logger.info({ userId: req.user.id, noteId: noteId }, "note updated");
+
+  res.status(200).json({ note: note });
+}
+
+async function deleteNote(req, res) {
+  const noteId = readNoteId(req);
+  await noteService.deleteNote(noteId, req.user.id);
+  logger.info({ userId: req.user.id, noteId: noteId }, "note deleted");
+
+  res.status(200).json({ message: "Note deleted" });
+}
+
+module.exports = { createNote, getNotes, getNote, updateNote, deleteNote };

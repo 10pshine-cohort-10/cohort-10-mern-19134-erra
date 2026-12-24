@@ -21,4 +21,20 @@ async function getNote(noteId, userId) {
   return note;
 }
 
-module.exports = { createNote, getNotes, getNote };
+async function updateNote(noteId, userId, title, content) {
+  const cleanContent = cleanHtml(content);
+  const changedRows = await noteModel.updateNote(noteId, userId, title, cleanContent);
+  if (changedRows === 0) {
+    throw createError(404, "Note not found");
+  }
+  return noteModel.findNoteById(noteId, userId);
+}
+
+async function deleteNote(noteId, userId) {
+  const deletedRows = await noteModel.deleteNote(noteId, userId);
+  if (deletedRows === 0) {
+    throw createError(404, "Note not found");
+  }
+}
+
+module.exports = { createNote, getNotes, getNote, updateNote, deleteNote };

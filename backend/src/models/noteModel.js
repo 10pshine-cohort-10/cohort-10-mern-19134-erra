@@ -27,4 +27,20 @@ async function findNoteById(noteId, userId) {
   return rows[0];
 }
 
-module.exports = { createNote, findNotesByUser, findNoteById };
+async function updateNote(noteId, userId, title, content) {
+  const [result] = await db.execute(
+    "UPDATE notes SET title = ?, content = ? WHERE id = ? AND user_id = ?",
+    [title, content, noteId, userId]
+  );
+  return result.affectedRows;
+}
+
+async function deleteNote(noteId, userId) {
+  const [result] = await db.execute(
+    "DELETE FROM notes WHERE id = ? AND user_id = ?",
+    [noteId, userId]
+  );
+  return result.affectedRows;
+}
+
+module.exports = { createNote, findNotesByUser, findNoteById, updateNote, deleteNote };
