@@ -3,6 +3,7 @@ const request = require("supertest");
 const { expect } = require("chai");
 const app = require("../src/app");
 const errorHandler = require("../src/middleware/errorHandler");
+const { logger } = require("../src/utils/logger");
 
 function makeAppThatThrows(error) {
   const testApp = express();
@@ -69,5 +70,30 @@ describe("error handling", () => {
     const res = await request(makeAppThatThrows(error)).get("/fail");
 
     expect(res.status).to.equal(500);
+  });
+
+  it("should log client errors as warnings and server errors as errors", async () => {
+    const levels = [];
+    const originalWarn = logger.warn;
+    const originalError = logger.error;
+    logger.warn = function () {
+      levels.push("warn");
+    };
+    logger.error = function () {
+      levels.push("error");
+    };
+
+    const clientError = new Error("Bad input");
+    clientError.status = 400;
+
+    try {
+      await request(makeAppThatThrows(clientError)).get("/fail");
+      await request(makeAppThatThrows(new Error("crash"))).get("/fail");
+    } finally {
+      logger.warn = originalWarn;
+      logger.error = originalError;
+    }
+
+    expect(levels).to.deep.equal(["warn", "error"]);
   });
 });

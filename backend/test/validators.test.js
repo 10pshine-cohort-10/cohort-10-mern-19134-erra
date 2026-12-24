@@ -1,5 +1,5 @@
 const { expect } = require("chai");
-const { getText, isValidEmail, validateSignup } = require("../src/utils/validators");
+const { getText, isValidEmail, validateSignup, validateLogin } = require("../src/utils/validators");
 
 describe("validators", () => {
   describe("getText", () => {
@@ -55,6 +55,18 @@ describe("validators", () => {
 
     it("should reject a password longer than 72 bytes", () => {
       expect(validateSignup("Ali", "ali@test.com", "a".repeat(73))).to.equal("Password is too long");
+    });
+  });
+
+  describe("validateLogin", () => {
+    it("should pass good data", () => {
+      expect(validateLogin("ali@test.com", "password123")).to.equal(null);
+    });
+
+    it("should need an email and a password", () => {
+      expect(validateLogin("", "password123")).to.equal("Email is required");
+      expect(validateLogin("ali@test.com", "")).to.equal("Password is required");
+      expect(validateLogin("ali@test.com", undefined)).to.equal("Password is required");
     });
   });
 });

@@ -6,12 +6,16 @@ function errorHandler(err, req, res, next) {
     status = 500;
   }
 
-  logger.error({ err: err, method: req.method, url: req.originalUrl, status: status }, "request failed");
-
   // Hide internal details from the user on server errors
   let message = "Something went wrong";
   if (status < 500) {
     message = err.message;
+  }
+
+  if (status >= 500) {
+    logger.error({ err: err, method: req.method, url: req.originalUrl, status: status }, "request failed");
+  } else {
+    logger.warn({ method: req.method, url: req.originalUrl, status: status, reason: message }, "request rejected");
   }
 
   res.status(status).json({ message: message });

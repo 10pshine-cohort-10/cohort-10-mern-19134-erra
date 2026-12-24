@@ -47,4 +47,14 @@ function validateSignup(name, email, password) {
   return null;
 }
 
-module.exports = { getText, isValidEmail, validateSignup };
+function validateLogin(email, password) {
+  if (!email) {
+    return "Email is required";
+  }
+  if (typeof password !== "string" || password.length === 0) {
+    return "Password is required";
+  }
+  return null;
+}
+
+module.exports = { getText, isValidEmail, validateSignup, validateLogin };

@@ -11,6 +11,17 @@ async function findUserByEmail(email) {
   return rows[0];
 }
 
+async function findUserById(id) {
+  const [rows] = await db.execute(
+    "SELECT id, name, email, created_at FROM users WHERE id = ?",
+    [id]
+  );
+  if (rows.length === 0) {
+    return null;
+  }
+  return rows[0];
+}
+
 async function createUser(name, email, passwordHash) {
   const [result] = await db.execute(
     "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)",
@@ -19,4 +30,4 @@ async function createUser(name, email, passwordHash) {
   return result.insertId;
 }
 
-module.exports = { findUserByEmail, createUser };
+module.exports = { findUserByEmail, findUserById, createUser };
