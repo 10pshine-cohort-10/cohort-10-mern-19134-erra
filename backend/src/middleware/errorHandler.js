@@ -1,4 +1,5 @@
 const { logger } = require("../utils/logger");
+const getPathOnly = require("../utils/urlPath");
 
 function errorHandler(err, req, res, next) {
   let status = err.status || err.statusCode || 500;
@@ -6,7 +7,14 @@ function errorHandler(err, req, res, next) {
     status = 500;
   }
 
-  logger.error({ err: err, method: req.method, url: req.originalUrl, status: status }, "request failed");
+  const url = getPathOnly(req.originalUrl);
+
+  if (status >= 500) {
+    logger.error({ err: err, method: req.method, url: url, status: status }, "request failed");
+  } else {
+    // Client errors can hold the raw request body, so only log safe fields
+    logger.warn({ errorType: err.type || err.name, method: req.method, url: url, status: status }, "request rejected");
+  }
 
   // Hide internal details from the user on server errors
   let message = "Something went wrong";

@@ -33,4 +33,11 @@ describe("request logger", () => {
 
     expect(JSON.stringify(calls)).to.not.include("secret123");
   });
+
+  it("should not log the query string", async () => {
+    await request(app).get("/api/health?token=secret-token-123");
+
+    expect(calls[0].url).to.equal("/api/health");
+    expect(JSON.stringify(calls)).to.not.include("secret-token-123");
+  });
 });

@@ -1,4 +1,5 @@
 const { logger } = require("../utils/logger");
+const getPathOnly = require("../utils/urlPath");
 
 function requestLogger(req, res, next) {
   const start = Date.now();
@@ -6,7 +7,7 @@ function requestLogger(req, res, next) {
   res.on("finish", () => {
     logger.info({
       method: req.method,
-      url: req.originalUrl,
+      url: getPathOnly(req.originalUrl),
       status: res.statusCode,
       timeMs: Date.now() - start
     }, "request");
