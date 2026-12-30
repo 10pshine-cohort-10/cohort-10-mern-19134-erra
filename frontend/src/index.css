@@ -9,6 +9,35 @@ body {
   color: #222;
 }
 
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  background-color: #2563eb;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+button:disabled {
+  background-color: #93a8d8;
+  cursor: not-allowed;
+}
+
+.small-button {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.message {
+  text-align: center;
+  margin-top: 40px;
+}
+
 .auth-page {
   min-height: 100vh;
   display: flex;
@@ -29,6 +58,10 @@ body {
 .auth-card h1 {
   margin-top: 0;
   font-size: 24px;
+}
+
+.auth-card button {
+  width: 100%;
 }
 
 .form-group {
@@ -59,22 +92,42 @@ body {
   font-size: 13px;
 }
 
-button {
-  width: 100%;
+.form-error {
+  margin: 0 0 16px;
   padding: 10px;
-  border: none;
   border-radius: 4px;
-  background-color: #2563eb;
-  color: #fff;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-button:hover {
-  background-color: #1d4ed8;
+  background-color: #fdecea;
+  color: #c62828;
+  font-size: 14px;
 }
 
 .switch-text {
   margin-bottom: 0;
   text-align: center;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background-color: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.app-name {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 16px;
 }
